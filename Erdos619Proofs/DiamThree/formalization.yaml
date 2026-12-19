@@ -1,0 +1,132 @@
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 619: diameter-3 completion and upper bound h_3(G) <= n"
+  description: >-
+    Proves two partial results from Erdős, Gyárfás, and Ruszinkó (1998) on decreasing the
+    diameter of triangle-free graphs: every finite connected triangle-free graph G on n vertices
+    can be extended to a triangle-free supergraph of extended diameter at most 3
+    (`add_edges_diam_three`), and at most n new edges suffice (`h_three_le`, i.e. h_3(G) <= n).
+    Both theorems follow simultaneously from a single strong induction on an unsettled vertex
+    subset S using maximal triangle-free star augmentations.
+  authors:
+    - "Inaccessible-Aleph"
+  responsible_maintainers:
+    - "Inaccessible-Aleph"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Erdős Problem 619"
+    authors:
+      - "Thomas Bloom"
+    id: "https://www.erdosproblems.com/619"
+    type: "web discussion"
+    location: "Problem 619"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Catalogs Erdős Problem 619 and records the Erdős–Gyárfás–Ruszinkó results for h_3(G).
+  - title: "How to decrease the diameter of triangle-free graphs"
+    authors:
+      - "Paul Erdős"
+      - "András Gyárfás"
+      - "Miklós Ruszinkó"
+    id: "https://doi.org/10.1007/s004930050035"
+    type: "paper"
+    location: "Combinatorica 18 (1998), 493-501"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Establishes that every finite connected triangle-free graph on n vertices can be extended
+      to a triangle-free graph of diameter at most 3 by adding at most n edges.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/619.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/ErdosProblems/619.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies `Erdos619.minNewEdges`, `Erdos619.erdos_619.variants.add_edges_diam_three`, and
+      `Erdos619.erdos_619.variants.h_three_le` verbatim from this file at commit e1528c85.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C12"
+    - "05C35"
+
+status:
+  scope: >-
+    Proves `Erdos619.erdos_619.variants.add_edges_diam_three` and
+    `Erdos619.erdos_619.variants.h_three_le` simultaneously via strong induction on an unsettled
+    vertex subset S with maximal triangle-free star augmentations.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos619.erdos_619.variants.add_edges_diam_three"
+      file: "Erdos619Proofs/DiamThree/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "Erdos619Proofs/DiamThree/comparator.json"
+    - declaration: "Erdos619.erdos_619.variants.h_three_le"
+      file: "Erdos619Proofs/DiamThree/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "Erdos619Proofs/DiamThree/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity"
+      tool_setup: >-
+        Proof discovery, architecture, Mathlib v4.36.0 API verification, Lean 4 implementation,
+        and red-team auditing conducted with Antigravity under strict compiler verification,
+        directed and reviewed by Inaccessible-Aleph.
+  spend_usd: "not available"
+  notes: >-
+    AI assistance was material. The formalized theorems are credited to Erdős, Gyárfás, and
+    Ruszinkó (1998).
+
+fidelity:
+  divergences: >-
+    None. The definition `Erdos619.minNewEdges` and both target theorem signatures
+    `Erdos619.erdos_619.variants.add_edges_diam_three` and `Erdos619.erdos_619.variants.h_three_le`
+    are copied verbatim from upstream `FormalConjectures/ErdosProblems/619.lean`.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Verified with Lean v4.36.0 (`-Dwarn.sorry=true -DwarningAsError=true -Dpp.unicode.fun=true
+    -DautoImplicit=false -DrelaxedAutoImplicit=false`) and `#print axioms`. No independent human
+    peer review is claimed.
+
+alignment:
+  namespace: "Erdos619"
+  statements:
+    - source: >-
+        Erdős, Gyárfás, Ruszinkó (1998): every finite connected triangle-free graph extends to a
+        triangle-free graph of diameter at most 3.
+      lean: "Erdos619.erdos_619.variants.add_edges_diam_three"
+      module: "Erdos619Proofs.DiamThree.Solution"
+      status: "proved"
+    - source: >-
+        Erdős, Gyárfás, Ruszinkó (1998): h_3(G) <= n for every connected triangle-free graph G
+        on n vertices.
+      lean: "Erdos619.erdos_619.variants.h_three_le"
+      module: "Erdos619Proofs.DiamThree.Solution"
+      status: "proved"

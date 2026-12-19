@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Erdos619Proofs.DiamThree.Challenge",
+  "solution_module": "Erdos619Proofs.DiamThree.Solution",
+  "theorem_names": [
+    "Erdos619.erdos_619.variants.add_edges_diam_three",
+    "Erdos619.erdos_619.variants.h_three_le"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
